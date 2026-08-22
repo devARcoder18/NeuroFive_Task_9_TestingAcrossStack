@@ -1,0 +1,16 @@
+{
+  "name": "pulseboard-e2e",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Playwright end-to-end tests for the PulseBoard analytics dashboard.",
+  "scripts": {
+    "test": "playwright test",
+    "test:ui": "playwright test --ui",
+    "report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.46.0",
+    "mongoose": "^8.5.1",
+    "dotenv": "^16.4.5"
+  }
+}
