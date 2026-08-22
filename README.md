@@ -175,7 +175,15 @@ From the project root:
 npm run test:all
 ```
 
-This runs backend → frontend → E2E in sequence. Individual layers can also be run with `npm run test:backend`, `npm run test:frontend`, or `npm run test:e2e` from the root.
+This runs the complete suite in sequence — **backend → frontend → E2E** — and stops immediately if any layer fails. Equivalent to running:
+
+```bash
+npm run test:backend    # Vitest + Supertest (server/)
+npm run test:frontend   # Vitest + React Testing Library (client/)
+npm run test:e2e        # Playwright, real browser (e2e/)
+```
+
+Each of the three commands above can also be run on its own from the project root, or via `npm test` inside the corresponding `server/`, `client/`, or `e2e/` folder directly.
 
 ## What Is Tested
 
@@ -214,4 +222,3 @@ Both tests drive a real Chromium browser against the real Express API and a real
 | E2E (Playwright) | A separate, real MongoDB database (`pulseboard_e2e_test`), seeded with deterministic fixture data in `globalSetup.js` and dropped in `globalTeardown.js` |
 
 Neither suite ever reads from or writes to the production `dashboard` database configured in `server/.env`.
-
